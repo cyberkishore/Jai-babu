@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    font-family:'Share Tech Mono',monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+/* Matrix Canvas */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+/* Scanlines */
+.scanlines{
+    position:fixed;
+    inset:0;
+    background:repeating-linear-gradient(
+        transparent 0px,
+        rgba(0,255,0,.04) 2px,
+        transparent 4px
+    );
+    pointer-events:none;
+    z-index:5;
+}
+
+/* Terminal */
+.hud{
+    width:90%;
+    max-width:700px;
+}
+
+.terminal{
+    border:2px solid #00ff66;
+    border-radius:10px;
+    background:rgba(0,0,0,.75);
+    box-shadow:
+        0 0 15px #00ff66,
+        0 0 40px #00ff66;
+    overflow:hidden;
+}
+
+.terminal-header{
+    height:42px;
+    background:#021a02;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:0 15px;
+    color:#00ff66;
+    font-size:14px;
+}
+
+.dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+}
+
+.red{background:#ff4b4b;}
+.yellow{background:#ffc107;}
+.green{background:#00ff66;}
+
+.terminal-body{
+    padding:35px;
+    text-align:center;
+}
+
+#title{
+    font-size:28px;
+    color:#00ff66;
+    letter-spacing:6px;
+    text-shadow:
+        0 0 5px #00ff66,
+        0 0 10px #00ff66,
+        0 0 25px #00ff66;
+    animation:glitch .18s infinite;
+}
+
+@keyframes glitch{
+    0%{transform:translate(0);}
+    20%{transform:translate(-2px,1px);}
+    40%{transform:translate(2px,-2px);}
+    60%{transform:translate(-2px,2px);}
+    80%{transform:translate(2px,1px);}
+    100%{transform:translate(0);}
+}
+
+#typing{
+    margin-top:25px;
+    color:#00ff99;
+    font-size:18px;
+    min-height:30px;
+}
+
+#videoContainer{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    z-index:999;
+}
+
+#introVideo{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+@media(max-width:768px){
+
+#title{
+    font-size:20px;
+    letter-spacing:3px;
+}
+
+#typing{
+    font-size:15px;
+}
+
+.terminal-body{
+    padding:20px;
+}
+
+}
